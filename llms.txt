@@ -1,0 +1,15 @@
+# reqtrace
+
+> Requirement traceability and compliance gap detection for industrial engineering documents.
+
+## Docs
+
+- [README](README.md): Overview, install, usage, API reference, architecture, references
+- [SPEC](SPEC.md): Original requirements, research paper (arXiv:2603.20534), reference repos, market analysis
+
+## Source Files
+
+- [internal/config/config.go](internal/config/config.go): JSON config file loading and saving with env-var overrides (OPENAI_API_KEY, ANTHROPIC_API_KEY, REQTRACE_DATA_DIR); provides defaults (data dir ~/.reqtrace, Ollama at localhost:11434, API at 127.0.0.1:8765)
+- [internal/store/store.go](internal/store/store.go): Thread-safe, JSON-file-backed persistent store for all domain entities — Document, Chunk, Requirement, Trace, ComplianceGap, SupplierRisk — with atomic saves via rename
+- [internal/llm/provider.go](internal/llm/provider.go): LLM provider implementations for OpenAI (gpt-4o-mini), Anthropic (claude-haiku-4-5-20251001), Ollama (llama3.2), and a MockProvider for offline/testing use
+- [internal/llm/router.go](internal/llm/router.go): Cost-aware router that maps task types (extraction, classification, summary, audit, gap_analysis) to per-task cost profiles, preferring free local Ollama inference before falling back to cloud providers
